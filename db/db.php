@@ -1,0 +1,19 @@
+<?php
+class Database
+{
+    private static $pdo = null;
+
+    public static function getConnection()
+    {
+        if (self::$pdo === null) {
+            try {
+                self::$pdo = new PDO("mysql:host=localhost;dbname=gestion_evenements;charset=utf8", "root", "");
+                self::$pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+            } catch (PDOException $e) {
+                die("Erreur DB : " . $e->getMessage());
+            }
+        }
+        return self::$pdo;
+    }
+}
+?>
